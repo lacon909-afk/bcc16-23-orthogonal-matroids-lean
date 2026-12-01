@@ -1,0 +1,83 @@
+\documentclass[a4paper,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={正交拟阵表示的三元素反例（BCC16.23）}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{2em}
+\linespread{1.10}
+\renewcommand{\refname}{参考文献}
+\newtheorem{theorem}{定理}
+\renewcommand{\proofname}{证明}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 正交拟阵表示的三元素反例（BCC16.23）}\\[0.45em]
+{\large Peter J. Cameron 在 1997 年提出的问题}
+\end{center}
+
+\noindent\textbf{摘要}\quad
+两组拟阵的每个基若都能在另一组中找到不相交的基，能否为它们选取张量和为零的线性表示？本文给出任意域上的三元素反例，并证明三个元素已经最少。配套 Lean 文件核验原题的反例。文中还给出秩一情形的完整判定，以及一个无环、无余环的反例。
+
+\section{原题}
+
+设 $F$ 为域，$E=\{1,\ldots,n\}$。一组列向量 $(v_i)_{i\in E}$ 表示一个拟阵，其中指标集 $S$ 独立当且仅当 $(v_i)_{i\in S}$ 线性无关。基是极大独立集。Cameron 将同一底集上的两个拟阵称为\emph{正交}，如果一方的每个基都与另一方的某个基不相交，且交换两方后条件仍成立。第十六届英国组合数学会议于 1997 年举行，题组于 1999 年刊出。\cite{meeting,bcc16}
+
+题目 BCC16.23（DM336）问，两个满足上述条件且均可在 $F$ 上表示的拟阵，是否总能选取表示 $(v_i)_{i\in E}\subseteq V$ 和 $(w_i)_{i\in E}\subseteq W$，使得
+\begin{equation}\label{eq:tensor}
+    \sum_{i\in E} v_i\otimes_F w_i=0\qquad\text{在 }V\otimes_F W\text{ 中}.
+\end{equation}
+题库的求和下标从 $0$ 写起，而向量族及底集均从 $1$ 编号。式~\eqref{eq:tensor} 按 Cameron 个人题页所列向量族求和。\cite{catalog,author}
+
+\section{三元素反例}
+
+\begin{theorem}\label{thm:main}
+在任意域 $F$ 上，式~\eqref{eq:tensor} 所要求的表示未必存在。反例只需要三个元素。
+\end{theorem}
+
+\begin{proof}
+令 $E=\{1,2,3\}$，取由行向量 $(1,1,0)$ 和 $(0,1,1)$ 表示的秩一拟阵 $M,N$。它们的基分别为
+\[
+    \mathcal B(M)=\bigl\{\{1\},\{2\}\bigr\},\qquad
+    \mathcal B(N)=\bigl\{\{2\},\{3\}\bigr\}.
+\]
+每个 $M$ 的基都与 $\{3\}$ 不相交，每个 $N$ 的基都与 $\{1\}$ 不相交，故两者满足原题的正交条件。
+
+考虑任意一对表示 $(v_i)$ 与 $(w_i)$。在秩一拟阵中，$\{i\}$ 是基当且仅当第 $i$ 列非零。因此 $v_3=w_1=0$，而 $v_2,w_2$ 均非零。张量和只剩 $v_2\otimes_F w_2$。取线性泛函 $f\colon V\to F$ 和 $g\colon W\to F$，分别使 $f(v_2)=g(w_2)=1$。这样的泛函可由向量空间的基扩张得到。双线性映射 $(v,w)\mapsto f(v)g(w)$ 在张量积上诱导线性映射，并把这项张量送到 $1$，故张量和非零。
+\end{proof}
+
+\section{三个元素的最小性}
+
+若一方秩为零，其表示的所有列均为零，式~\eqref{eq:tensor} 自动成立。若两方秩均为正，存在一对不相交的基便意味着两方秩之和至多是 $|E|$。当 $|E|\le 2$ 时，唯一还需处理的情况是两个元素、两方均为秩一。令 $A,B$ 分别为两方的非零列指标集。若 $A\cap B=\varnothing$，每项张量均为零。若有公共元素 $i$，则两方的基 $\{i\}$ 都须能在另一方找到与之不交的基，因此 $A=B=E$。这时取 $(1,1)$ 与 $(1,-1)$ 即可。该选择在特征 $2$ 时也成立。
+
+\clearpage
+\section{秩一时的完整判定}
+
+对任意两个秩一拟阵，设 $A,B\subseteq E$ 分别为非零列的指标集，$k=|A\cap B|$。每个秩一表示的列均在同一条直线上。为两条直线分别选取非零向量 $v,w$，则张量和是 $v\otimes_F w$ 的一个标量倍数。其系数由 $A\cap B$ 上的 $k$ 个非零标量之和给出。反过来，要实现任意给定的 $k$ 个非零标量，可以在第一行的支撑上填 $1$，在第二行的交集位置填入所选标量，其余的非零位置填 $1$。
+
+因此，能否使张量和为零，只需判断是否存在 $k$ 个非零域元素相加为零。
+\begin{itemize}
+  \item $k=0$ 时可行，$k=1$ 时不可能。
+  \item $F=\mathbb F_2$ 时，所有非零标量均为 $1$，故恰在 $k$ 为偶数时可行。
+  \item $|F|>2$ 且 $k\ge2$ 时总可行。偶数用若干对 $(1,-1)$。奇数先取一组三元组 $(1,a,-1-a)$，其中 $a\notin\{0,-1\}$，再补上若干对 $(1,-1)$。
+\end{itemize}
+
+\section{一个无环、无余环的反例}
+
+在 $E=\{1,2,3,4,5,6\}$ 上，令 $M$ 有两个平行类 $S=\{1,2,3\}$ 与 $E\setminus S$，令 $N$ 的两个平行类为 $T=\{3,4,5\}$ 与 $E\setminus T$。每个拟阵可在任意域上用两条独立方向表示，各个平行类对应其中一条方向。一个基恰从两个平行类中各选一个元素。因此任意一方的基只用掉两个元素，另一方的两个三元素平行类都还有元素可选。两方均无环、无余环，也满足原题的正交条件。
+
+对任意线性表示，取 $f$ 在 $E\setminus S$ 的列上为零而使 $f(v_3)=1$，取 $g$ 在 $E\setminus T$ 的列上为零而使 $g(w_3)=1$。两个平行类所对应的方向独立，故可作此选择。用 $(v,w)\mapsto f(v)g(w)$ 诱导的线性映射作用于张量和。因为 $S\cap T=\{3\}$，其像恰好为 $1$，所以仍无所需的表示。
+
+\section{验证范围与文献检索}
+
+配套的 \texttt{BCC1623.lean} 使用 Lean 4.21.0 与 Mathlib v4.21.0 核验三元素构造、双方的基条件和任意表示的张量和非零。最小性、秩一分类和六元素构造的证明见正文。检索以题号、原题英文名及张量表示条件为关键词，覆盖公开论文、题库、GitHub 和 GitLab。查阅的资料中未发现先前针对这道题给出同一结论的公开记录。
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\small
+\bibitem{meeting} P.~J. Cameron. \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc16.html}{Sixteenth British Combinatorial Conference}. 会议资料，伦敦，1997 年 7 月 7--11 日。
+\bibitem{bcc16} P.~J. Cameron（编）. Research Problems (Problems from the Sixteenth British Combinatorial Conference). \emph{Discrete Mathematics} 197--198 (1999), 799--812. \href{https://doi.org/10.1016/S0012-365X(99)90151-6}{DOI: 10.1016/S0012-365X(99)90151-6}.
+\bibitem{catalog} P.~J. Cameron. \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf#page=39}{BCC Problem List}. 2001 年 8 月 8 日版，第 39 页。
+\bibitem{author} P.~J. Cameron. \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/pjcatbcc.html}{Peter Cameron's BCC problems}. BCC16.23 条目。
+\end{thebibliography}
+\end{document}
